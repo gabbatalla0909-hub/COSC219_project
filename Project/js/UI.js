@@ -9,7 +9,7 @@ function setFavButton(button, isFav){
 
 function createCard(item, onChange){
     const card = document.createElement("article")
-}
+
 
 const img = document.createElement("img");
 img.src = item.image;
@@ -34,6 +34,7 @@ button.addEventListener("click", () => {
 
 card.append(img, title, desc, button);
 return card;
+}
 
 export function displayItems(items, container, onChange){
     container.replaceChildren();

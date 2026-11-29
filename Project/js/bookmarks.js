@@ -4,7 +4,7 @@ import {renderList} from "./UI.js";
 const container = document.querySelector("#bookmarks-list");
 
 function reder(){
-    renderList(
+    displayItems(
         getFavorites(),
         container, 
         "You have no bookmarks yet. Go back to the home page and add some!",
