@@ -1,2 +1,93 @@
 /*
 To be implemented later
+*/
+header{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap: 1rem;
+    color: rgb(0, 0, 0);
+    padding: 1rem;
+}
+main{
+    font-size: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 1rem;
+    width: 100%;
+}
+body{
+    
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+footer{
+    color: black;
+    padding: 1rem;
+
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px;
+}
+
+nav a {
+    padding: 10px 20px;
+    border: 2px solid white;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    margin: 5px;
+    display: inline-block;
+}
+
+nav a:hover {
+    background-color: white;
+    color: black;
+    transition: 0.5s;
+}
+
+#results img,
+#mats img
+{
+    width:64px;
+    height:auto;
+    image-rendering: pixelated;
+}
+
+#results,
+#bookmarks-list,
+.cards{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.cards img{
+    width: 60px;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+#bg-video{
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit: cover;
+    z-index: -1;
+}
+

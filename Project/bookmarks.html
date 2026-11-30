@@ -4,35 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/styles.css">
+    <script type="module" src="./js/bookmarks.js" defer></script>
     <title>Bookmarks</title>
 </head>
 <body>
+
+    <video autoplay muted loop playsinline id="bg-video">
+            <source src="./bg-assets/morning-light-forest-house-minecraft-moewalls-com.mp4">
+    </video>
+
     <header>
         <h1>
             Bookmarks
         </h1>
+        <nav aria-label="Main Navigation" >
+                    <a href="index.html" id="home-pg-lnk">Home Page</a>
+                    <a href="about.html" id="about-pg-lnk">About</a>
+                    <a href="bookmarks.html" id="bookmrk-pg-lnk">Bookmarks</a>
+        </nav>
     </header>
     <main>
-        <section id="bookmarks-list" aria-live="polite"></section>
+        <section id="bookmarks-list" aria-live="polite" class="cards"></section>
+
     </main>
     <footer>
-        <h2>
-            Nav Links
-        </h2>
-        <nav>
-            <ul>
-                <li>
-                    <a href="index.html" id="home-pg-lnk">Home Page</a>
-                </li>
-                <li>
-                    <a href="about.html" id="about-pg-lnk">About</a>
-                </li>
-                <li>
-                    <a href="bookmarks.html" id="bookmrk-pg-lnk">Bookmarks</a>
-                </li>
-            </ul>
-        </nav>
-
         <p><a href="https://api.astroworldmc.com" target="_blank" rel="noopener">
             Powered by the AstroworldMC API 
         </a> and <a href="https://atlas.playcdu.co/" target="_blank" rel="noopener">Atlas CDN (Fetching images)</a></p>

@@ -1,15 +1,15 @@
 //This turns reccomendations into cards and displays them in the container. It also handles the favorite button functionality.
 
-import {isFavorite, toggleFavorite} from './favorites.js';
+import {isFavorite, toggleFavorites, removeFavorites} from './favorites.js';
 
 function setFavButton(button, isFav){
-    button.textContent = isFav ? "Favorited" : "Favorites";
+    button.textContent = isFav ? "★ Favorited" : "☆ Favorite";
     button.setAttribute("aria-pressed", String (isFav));
 }
 
-function createCard(item, onChange){
+function createCard(item, onChange, removeMode){
     const card = document.createElement("article")
-}
+
 
 const img = document.createElement("img");
 img.src = item.image;
@@ -24,18 +24,28 @@ desc.textContent = item.description;
 
 const button = document.createElement("button");
 button.type = "button";
-const isFav = isFavorite(item.id);
-setFavButton(button, isFav);
-button.addEventListener("click", () => {
-    const newFav = toggleFavorite(item.id);
-    setFavButton(button, newFav);
-    onChange();
-});
 
+if(removeMode){
+    button.textContent = "Remove";
+    button.setAttribute("aria-label", "Remove " + item.name);
+    button.addEventListener("click", () => {
+        removeFavorites(item.id);
+        if(onChange) onChange();
+    });
+}else{
+    setFavButton(button, isFavorite(item.id));
+    button.setAttribute("aria-label", "Favorite " + item.name);
+    button.addEventListener("click", () => {
+    const newFav = toggleFavorites(item);
+    setFavButton(button, newFav);
+        if(onChange) onChange();
+    });
+}
 card.append(img, title, desc, button);
 return card;
+}
 
-export function displayItems(items, container, onChange){
+export function displayItems(items, container, emptyMessage, onChange, removeMode = false){
     container.replaceChildren();
     if(items.length === 0){
         const msg = document.createElement("p");
@@ -43,5 +53,5 @@ export function displayItems(items, container, onChange){
         container.append(msg);
         return;
     }
-    items.forEach((item) => container.append(createCard(item, onChange)));
+    items.forEach((item) => container.append(createCard(item, onChange, removeMode)));
 }
