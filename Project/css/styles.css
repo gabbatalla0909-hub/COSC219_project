@@ -28,17 +28,25 @@ body{
 }
 
 #results img,
-#mats img{
+#mats img
+{
     width:64px;
     height:auto;
     image-rendering: pixelated;
 }
 
 #results,
-#bookmarks-list{
+#bookmarks-list,
+.cards{
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
     justify-content: center;
     align-items: center;
+}
+
+.cards img{
+    width: 60px;
+    height: auto;
+    image-rendering: pixelated;
 }
