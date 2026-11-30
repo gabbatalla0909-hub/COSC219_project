@@ -40,11 +40,6 @@ export class Recommendation {
         return id.replaceAll("log", "planks");
     }
 
-    // Not used yet (11.27.26)
-    convertFromPlanks(id) {
-        return id.replaceAll("planks", "log");
-    }
-
     // Filters material name string into the format of a Minecraft ID
     getId(mat) {
         if (mat === null) {
@@ -72,8 +67,6 @@ export class Recommendation {
             li.appendChild(img);
             li.id = this.getId(m);
             ul.append(li);
-
-            // 11.27.26 last left off here (Dallas): Need to add converted log back to displayed materials
         });
     }
 }
