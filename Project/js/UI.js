@@ -1,6 +1,6 @@
 //This turns reccomendations into cards and displays them in the container. It also handles the favorite button functionality.
 
-import {isFavorite, toggleFavorite} from './favorites.js';
+import {isFavorite, toggleFavorites} from './favorites.js';
 
 function setFavButton(button, isFav){
     button.textContent = isFav ? "Favorited" : "Favorites";
@@ -27,7 +27,7 @@ button.type = "button";
 const isFav = isFavorite(item.id);
 setFavButton(button, isFav);
 button.addEventListener("click", () => {
-    const newFav = toggleFavorite(item.id);
+    const newFav = toggleFavorites(item.id);
     setFavButton(button, newFav);
     onChange();
 });

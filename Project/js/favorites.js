@@ -9,7 +9,7 @@ export function getFavorites(){
     }
 }
 
-function saveFavorties(list){
+function saveFavorites(list){
     try{
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
     }catch(e){
@@ -17,7 +17,7 @@ function saveFavorties(list){
     }
 }
 
-export function isFavrite(id){
+export function isFavorite(id){
     return getFavorites().some((fav) => fav ===id);
 }
 
@@ -25,6 +25,6 @@ export function toggleFavorites(item){
     let fav = getFavorites();
     const exists = fav.some((fav) => fav === item);
     fav = exists ? fav.filter((fav) => fav !== item) : [...fav, item];
-    saveFavorties(fav);
+    saveFavorites(fav);
     return !exists;
 }

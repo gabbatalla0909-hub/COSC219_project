@@ -1,5 +1,6 @@
 import { Biome } from "./biome.js";
 import { Recommendation } from "./recommendation.js";
+import { displayItems } from "./UI.js";
 
 const dim = document.querySelector("#dim");
 const cat = document.querySelector("#cat");
@@ -41,7 +42,14 @@ btn.addEventListener("click", async (e) => {
         const rec = new Recommendation(selectedBiome);
         const res = await fetch("https://api.astroworldmc.com/api/v1/biomes");
         const data = await res.json();
-        const mats = rec.getMats(data);
-        rec.displayRecommendation(data);
+        const names = [...new Set(rec.getMats(data))].filter(Boolean);
+        const items = names.map((name) => ({
+        id: rec.getId(name),
+        name,
+        image: "https://atlas.playcdu.co/img/ATM10/minecraft/" + rec.getId(name),
+        description: "Recommended for " + selectedBiome.biome,
+        }));
+
+        displayItems(items, document.querySelector("#results"), "No materials found for this biome.");
+        });
     });
-});

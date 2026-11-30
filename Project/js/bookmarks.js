@@ -1,9 +1,9 @@
 import {getFavorites} from "./favorites.js";
-import {renderList} from "./UI.js";
+import {displayItems} from "./UI.js";
 
 const container = document.querySelector("#bookmarks-list");
 
-function reder(){
+function render(){
     displayItems(
         getFavorites(),
         container, 

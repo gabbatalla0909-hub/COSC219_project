@@ -1,2 +1,44 @@
 /*
 To be implemented later
+*/
+header{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap: 1rem;
+    color: rgb(0, 0, 0);
+    background-color: #ffffff;
+    padding: 1rem;
+}
+main{
+    font-size: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 1rem;
+    width: 100%;
+}
+body{
+    
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#results img,
+#mats img{
+    width:64px;
+    height:auto;
+    image-rendering: pixelated;
+}
+
+#results,
+#bookmarks-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+}
