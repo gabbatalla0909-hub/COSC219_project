@@ -8,7 +8,6 @@ header{
     justify-content:space-between;
     gap: 1rem;
     color: rgb(0, 0, 0);
-    background-color: #ffffff;
     padding: 1rem;
 }
 main{
@@ -25,6 +24,35 @@ body{
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+}
+
+footer{
+    color: black;
+    padding: 1rem;
+
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px;
+}
+
+nav a {
+    padding: 10px 20px;
+    border: 2px solid white;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    margin: 5px;
+    display: inline-block;
+}
+
+nav a:hover {
+    background-color: white;
+    color: black;
+    transition: 0.5s;
 }
 
 #results img,
@@ -50,3 +78,16 @@ body{
     height: auto;
     image-rendering: pixelated;
 }
+
+#bg-video{
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit: cover;
+    z-index: -1;
+}
+
