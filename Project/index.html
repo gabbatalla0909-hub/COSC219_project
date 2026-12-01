@@ -17,6 +17,7 @@
         <header>
             <h1>
             Minecraft Material Finder
+            <img src="https://atlas.playcdu.co/img/ATM10/minecraft/grass_block" alt="Grass Block Logo" width="40" height="40">
             </h1>
            
            
@@ -27,46 +28,45 @@
         </nav>
         </header>  
     <main>
-        <form id="c-form" class="conditions-form">
-            <fieldset>
-                <legend>Enter the conditions of the biome you are building in...</legend>
-                <label for="dim">Dimension</label>
-                <select id="dim" name="dimension" required>
-                    <option value="overworld">Overworld</option>
-                    <option value="nether">Nether</option>
-                    <option value="end">The End</option>
-                </select>
-                <label for="cat">Category</label>
-                <select id="cat" name="category">
-                    <option value="temperate">Temperate</option>
-                    <option value="cold">Cold</option>
-                    <option value="warm">Warm</option>
-                    <option value="ocean">Ocean</option>
-                    <option value="underground">Underground</option>
-                    <option value="beach_special">Beach & Special</option>
-                </select>
-                <label for="rar">Rarity</label>
-                <select id="rar" name="rarity">
-                    <option value="common">Common</option>
-                    <option value="uncommon">Uncommon</option>
-                    <option value="rare">Rare</option>
-                    <option value="very-rare">Very Rare</option>
-                    <option value="unique">Unique</option>
-                </select>
-                <label for="pre">Weather</label>
-                <select id="pre" name="weather">
-                    <option value="rain">Rain</option>
-                    <option value="snow">Snow</option>
-                    <option value="none">None</option>
-                </select>
-            </fieldset>
-            <button id="c-btn" type="submit">Find Building Materials</button>
-        </form>
-        <form id="b-form" class="biomes-form">
-        </form>
-        <ul id="mats">
-
-        </ul>
+        <div class="form-wrap">
+            <form id="c-form" class="conditions-form">
+                <fieldset>
+                    <legend>Enter biome conditions</legend>
+                    <label for="dim">Dimension</label>
+                    <select id="dim" name="dimension" required>
+                        <option value="overworld">Overworld</option>
+                        <option value="nether">Nether</option>
+                        <option value="end">The End</option>
+                    </select>
+                    <label for="cat">Category</label>
+                    <select id="cat" name="category">
+                        <option value="temperate">Temperate</option>
+                        <option value="cold">Cold</option>
+                        <option value="warm">Warm</option>
+                        <option value="ocean">Ocean</option>
+                        <option value="underground">Underground</option>
+                        <option value="beach_special">Beach & Special</option>
+                    </select>
+                    <label for="rar">Rarity</label>
+                    <select id="rar" name="rarity">
+                        <option value="common">Common</option>
+                        <option value="uncommon">Uncommon</option>
+                        <option value="rare">Rare</option>
+                        <option value="very-rare">Very Rare</option>
+                        <option value="unique">Unique</option>
+                    </select>
+                    <label for="pre">Weather</label>
+                    <select id="pre" name="weather">
+                        <option value="rain">Rain</option>
+                        <option value="snow">Snow</option>
+                        <option value="none">None</option>
+                    </select>
+                </fieldset>
+                <button id="c-btn" type="submit">Find Building Materials</button>
+            </form>
+            <form id="b-form" class="biomes-form">
+            </form>
+        </div>
         <!--added this section to let users know of any changes that may have happened-->
         <section id="results" aria-live="polite"></section>
     </main>

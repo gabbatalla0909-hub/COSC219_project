@@ -44,12 +44,11 @@ btn.addEventListener("click", async (e) => {
         const data = await res.json();
         const names = [...new Set(rec.getMats(data))].filter(Boolean);
         const items = names.map((name) => ({
-        id: rec.getId(name),
-        name,
-        image: "https://atlas.playcdu.co/img/ATM10/minecraft/" + rec.getId(name),
+        id: rec.convertFromLog(rec.getId(name)),
+        name: (rec.convertFromLog(rec.getId(name))).includes("planks") ? name.replaceAll("Log", "Planks") : name,
+        image: "https://atlas.playcdu.co/img/ATM10/minecraft/" + rec.convertFromLog(rec.getId(name)),
         description: "Recommended for " + selectedBiome.biome,
         }));
-
         displayItems(items, document.querySelector("#results"), "No materials found for this biome.");
         });
     });

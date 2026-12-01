@@ -23,8 +23,7 @@ export class Recommendation {
         });
         const matArrs = similarBiomes.map(ma => ma.uniqueBlocks);
         const mats = matArrs.flat(); // Creates a new array with sub-array elements concatenated into it
-        const cleanMats = mats.filter((cm, i, a) => a.indexOf(cm) === i); // Filters out duplicates, if any.
-        return cleanMats;
+        return mats;
     }
 
 
@@ -50,23 +49,5 @@ export class Recommendation {
             newMat = mat.replaceAll(" ", "_").toLowerCase();
         }
         return newMat;
-    }
-
-    displayRecommendation(biomeData) {
-        const mats = this.getMats(biomeData);
-        const ul = document.querySelector("#mats");
-        mats.forEach(m => {
-            console.log(this.getId(this.getMaterial(m, mats)));
-            const li = document.createElement("li");
-            const p = document.createElement("p");
-            const img = document.createElement("img");
-
-            p.textContent = (this.convertFromLog(this.getId(this.getMaterial(m, mats))).includes("planks")) ? m.replaceAll("Log", "Planks") : m;
-            img.setAttribute("src", "https://atlas.playcdu.co/img/ATM10/minecraft/" + this.convertFromLog(this.getId(this.getMaterial(m, mats))));
-            li.appendChild(p);
-            li.appendChild(img);
-            li.id = this.getId(m);
-            ul.append(li);
-        });
     }
 }
