@@ -16,11 +16,22 @@ h1 {
     align-items:center;
     justify-content:left;
     gap:10px;
-    color: rgb(24, 24, 24);
+    color: rgb(26, 26, 26);
     background: rgba(230, 245, 235, 0.08);
     border-radius: 5px;
     border-color: rgb(230, 245, 235);
     padding:10px;
+}
+
+h1:hover {
+    background-color: rgba(178, 176, 176, 0.25);
+    transition: 0.5s;
+}
+
+/* If nothing is hovering over the element */
+h1:not(:hover) {
+    background: rgba(230, 245, 235, 0.08);
+    transition: 0.5s;
 }
 
 main{
@@ -40,24 +51,32 @@ body{
     color: rgb(24, 24, 24);
 }
 
-@media (min-height: 250px) {
-    
-}
-
 footer{
     padding: 1rem;
 }
 
+footer p:hover {
+    background-color: rgba(178, 176, 176, 0.25);
+    transition: 0.5s;
+}
+
+/* If nothing is hovering over the element */
+footer p:not(:hover) {
+    background-color: rgba(230, 245, 235, 0.08);
+    transition: 0.5s;
+}
+
 footer p {
     background: rgba(230, 245, 235, 0.08);
+    color: rgb(158, 158, 158);
     border-radius: 5px;
     border-color: rgb(230, 245, 235);
     padding: 10px;
     width: 35%;
 }
 
-p a {
-    color:rgb(131, 131, 131);
+footer p a {
+    color: rgb(158, 158, 158);
 }
 
 nav {
@@ -72,17 +91,22 @@ nav {
 
 nav a {
     padding: 10px 20px;
-    border: 2px solid white;
+    border: 2px solid rgb(178, 176, 176);
     border-radius: 8px;
     text-decoration: none;
-    color: white;
+    color: rgb(210, 209, 209);
     margin: 5px;
     display: inline-block;
 }
 
 nav a:hover {
-    background-color: white;
-    color: black;
+    background-color: rgba(178, 176, 176, 0.25);
+    transition: 0.5s;
+}
+
+/* If nothing is hovering over the element */
+nav a:not(:hover) {
+    background-color: rgba(178, 176, 176, 0);
     transition: 0.5s;
 }
 
@@ -94,18 +118,40 @@ article {
 }
 
 #results h3 {
-    background-color: rgba(173, 172, 172, 0.05);
+    background-color: rgba(173, 172, 172, 0.45);
     border:solid 1px rgba(173, 172, 172, 0.02);
     border-radius: 5px;
-    color: rgb(34, 34, 34);
+    color: rgb(62, 62, 62);
     width: fit-content;
-    padding: 5px;
+    padding:1px;
+}
+
+#results p {
+    background-color: rgba(173, 172, 172, 0.45);
+    border:solid 1px rgba(173, 172, 172, 0.02);
+    border-radius: 5px;
+    color: rgb(55, 54, 54);
+    width: fit-content;
+    padding:1px;
+}
+
+#results h3:hover,
+#results p:hover {
+    background-color: rgba(173, 172, 172, 0.65);
+    transition: 0.5s;
+}
+
+/* If nothing is hovering over the element */
+#results h3:not(:hover),
+#results p:not(:hover) {
+    background-color: rgba(173, 172, 172, 0.45);
+    transition: 0.5s;
 }
 
 #results img,
-#mats img
+#mats img,
+#bookmarks-list img
 {
-    /* fix border color and size */
     width:64px;
     height:auto;
     border:solid 3px rgba(230, 245, 235, 0.05);
@@ -124,6 +170,65 @@ article {
     align-items: center;
 }
 
+.misc-text {
+    color: rgb(56, 56, 56);
+    background-color: rgba(173, 172, 172, 0.50);
+    width: fit-content;
+}
+
+.misc-link {
+    color: rgb(31, 31, 31);
+}
+
+#bookmarks-list h3 {
+    background-color: rgba(173, 172, 172, 0.45);
+    border:solid 1px rgba(173, 172, 172, 0.02);
+    border-radius: 5px;
+    color: rgb(62, 62, 62);
+    width: fit-content;
+    padding:1px;
+}
+
+#bookmarks-list p {
+    background-color: rgba(173, 172, 172, 0.45);
+    border:solid 1px rgba(173, 172, 172, 0.02);
+    border-radius: 5px;
+    color: rgb(55, 54, 54);
+    width: fit-content;
+    padding:1px;
+}
+
+#bookmarks-list h3:hover,
+#bookmarks-list p:hover {
+    background-color: rgba(173, 172, 172, 0.65);
+    transition: 0.5s;
+}
+
+/* If nothing is hovering over the element */
+#bookmarks-list h3:not(:hover),
+#bookmarks-list p:not(:hover) {
+    background-color: rgba(173, 172, 172, 0.45);
+    transition: 0.5s;
+}
+
+#bookmarks-list button {
+    background-color: rgba(173, 172, 172, 0.50);
+    border:solid 1px rgba(173, 172, 172, 0.10);
+    border-radius: 5px;
+    color: rgb(62, 62, 62);
+}
+
+#bookmarks-list button:hover {
+    background-color: rgba(173, 172, 172, 0.75);
+    transition: 0.5s;
+}
+
+/* If nothing is hovering over the element */
+#bookmarks-list button:not(:hover) {
+    background-color: rgba(173, 172, 172, 0.50);
+    transition: 0.5s;
+}
+
 .cards img{
     width: 60px;
     height: auto;
@@ -135,6 +240,17 @@ article {
     border:solid 1px rgba(173, 172, 172, 0.10);
     border-radius: 5px;
     color: rgb(62, 62, 62);
+}
+
+#results button:hover {
+    background-color: rgba(173, 172, 172, 0.75);
+    transition: 0.5s;
+}
+
+/* If nothing is hovering over the element */
+#results button:not(:hover) {
+    background-color: rgba(173, 172, 172, 0.50);
+    transition: 0.5s;
 }
 
 #bg-video{
@@ -153,6 +269,14 @@ article {
     display: grid;
     grid-template-columns: auto auto;
     padding: 5px;
+    width: fit-content;
+    background: rgba(230, 245, 235, 0.10);
+    border-radius: 10px;
+}
+
+/* If nothing is hovering over the element */
+.form-wrap b-form:not(:has(fieldset)) {
+    display: none;
 }
 
 #c-form fieldset,
@@ -160,5 +284,53 @@ article {
     display:flex;
     flex-direction: column;
     justify-content:center;
+    border:none;
     gap:10px;
 }
+
+#c-form fieldset select {
+    background-color: rgba(173, 172, 172, 0.50);
+    color: rgb(62, 62, 62);
+    border:solid 1px rgba(173, 172, 172, 0.10);
+    border-radius: 5px;
+}
+
+#c-form fieldset select:hover {
+    background-color: rgba(173, 172, 172, 0.75);
+    transition: 0.5s;
+}
+
+/* If nothing is hovering over the element */
+#c-form fieldset select:not(:hover) {
+    background-color: rgba(173, 172, 172, 0.50);
+    transition: 0.5s;
+}
+
+#c-form fieldset button,
+#b-form fieldset button {
+    background-color: rgba(173, 172, 172, 0.50);
+    color: rgb(62, 62, 62);
+    border:solid 1px rgba(173, 172, 172, 0.10);
+    border-radius: 5px;
+}
+
+#c-form fieldset button:hover,
+#b-form fieldset button:hover {
+    background-color: rgba(173, 172, 172, 0.75);
+    transition: 0.5s;
+}
+
+/* If nothing is hovering over the element */
+#c-form fieldset button:not(:hover),
+#b-form fieldset button:not(:hover) {
+    background-color: rgba(173, 172, 172, 0.50);
+    transition: 0.5s;
+}
+
+#c-form,
+#b-form,
+#c-form fieldset legend,
+#b-form fieldset legend {
+    color: rgb(62, 62, 62);
+}
+

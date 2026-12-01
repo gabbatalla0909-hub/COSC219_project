@@ -37,16 +37,16 @@ btn.addEventListener("click", async (e) => {
     biomeForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         selectedBiome.biome = e.submitter.value;
-        console.log(selectedBiome.biome);
+        // console.log(selectedBiome.biome);
         selectedBiome.removeBiomes();
         const rec = new Recommendation(selectedBiome);
         const res = await fetch("https://api.astroworldmc.com/api/v1/biomes");
         const data = await res.json();
         const names = [...new Set(rec.getMats(data))].filter(Boolean);
         const items = names.map((name) => ({
-        id: rec.convertFromLog(rec.getId(name)),
-        name: (rec.convertFromLog(rec.getId(name))).includes("planks") ? name.replaceAll("Log", "Planks") : name,
-        image: "https://atlas.playcdu.co/img/ATM10/minecraft/" + rec.convertFromLog(rec.getId(name)),
+        id: rec.convertMat(rec.getId(name)),
+        name: (rec.convertMat(rec.getId(name))).includes("planks") ? name.replaceAll("Log", "Planks") : name,
+        image: "https://atlas.playcdu.co/img/ATM10/minecraft/" + rec.convertMat(rec.getId(name)),
         description: "Recommended for " + selectedBiome.biome,
         }));
         displayItems(items, document.querySelector("#results"), "No materials found for this biome.");

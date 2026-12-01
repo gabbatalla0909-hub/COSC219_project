@@ -42,6 +42,10 @@ if(removeMode){
     });
 }
 card.append(img, title, desc, button);
+// If image doesn't display, remove the card
+img.onerror = () => {
+    card.remove();
+}
 return card;
 }
 

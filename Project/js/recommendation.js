@@ -15,7 +15,7 @@ export class Recommendation {
                 return b;
             }
         });
-        console.log(biomeWithMats);
+        // console.log(biomeWithMats);
         const similarBiomes = data.filter(m => {
             if (m.temperature >= biomeWithMats.temperature && m.category === biomeWithMats.category) {
                 return m.temperature;
@@ -27,7 +27,7 @@ export class Recommendation {
     }
 
 
-    // Helper Methods, only really used in displayRecommendation
+    // Helper Method
     getMaterial(name, mats) {
         if (name === null || mats === null) {
             return;
@@ -35,8 +35,12 @@ export class Recommendation {
         return mats.find(m => m === name);
     }
 
-    convertFromLog(id) {
-        return id.replaceAll("log", "planks");
+    // Helper Method that solves specific issues with finding specific materials
+    convertMat(id) {
+        if (id.includes("log")) {
+            return id.replaceAll("log", "planks");
+        }
+        return id;
     }
 
     // Filters material name string into the format of a Minecraft ID
