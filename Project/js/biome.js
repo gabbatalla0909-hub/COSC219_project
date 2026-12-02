@@ -43,7 +43,6 @@ export class Biome {
 
     // Removes biome(s) from the form.
     removeBiomes() {
-        const form = document.querySelector("#b-form");
         const fieldSet = document.querySelector("#fs");
         const legend = document.querySelector("#lgnd");
         if (fieldSet !== null && legend !== null) {
