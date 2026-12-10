@@ -15,7 +15,7 @@ AstroworldMC can fetch lots of different materials, however it cannot fetch ever
 ###### AI Statement
 AI was used partially during brainstorming the idea for the project, as well as when searching for a alternative API for fetching images.
 
-####### Who did what in the Project
+###### Who did what in the Project
 
 Dallas:
 - Worked with fetching the data from both APIs
