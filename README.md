@@ -14,3 +14,15 @@ AstroworldMC can fetch lots of different materials, however it cannot fetch ever
 
 ###### AI Statement
 AI was used partially during brainstorming the idea for the project, as well as when searching for a alternative API for fetching images.
+
+####### Who did what in the Project
+
+Dallas:
+- Worked with fetching the data from both APIs
+- Created Biome & Recommendation Classes
+- Did some of the CSS
+
+Gabriel:
+- Worked with what the User interacts with and most DOM related code
+- Worked with Local Storage and implemented the Bookmarks system
+- Also did some of the CSS
